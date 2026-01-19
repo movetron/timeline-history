@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { data } from '../../data/mockData';
 import { Circle } from './Circle/Circle';
-import { Slider } from './Slider/Slider';
+import { Slider, SliderRef } from './Slider/Slider';
 import styles from './HistoryBlock.module.scss';
+import { ChevronLeft, ChevronRight } from './Icons';
+import { IHistoryEvent } from '../../types';
 
 export const HistoryBlock = () => {
   const [active, setActive] = useState(0);
@@ -11,7 +13,28 @@ export const HistoryBlock = () => {
   const endRef = useRef<HTMLSpanElement>(null);
   const circleRef = useRef<HTMLDivElement>(null);
 
+  //   const total = events.length;
+
   const period = data[active];
+
+  const sliderRef = useRef<SliderRef>(null);
+  const total = data.length;
+
+  const prevPeriod = () => {
+    setActive((prev) => {
+      const next = prev === 0 ? total - 1 : prev - 1;
+      sliderRef.current?.reset();
+      return next;
+    });
+  };
+
+  const nextPeriod = () => {
+    setActive((prev) => {
+      const next = prev === total - 1 ? 0 : prev + 1;
+      sliderRef.current?.reset();
+      return next;
+    });
+  };
 
   useEffect(() => {
     gsap.to(circleRef.current, {
@@ -48,15 +71,25 @@ export const HistoryBlock = () => {
         <span ref={endRef} className={styles.end} />
       </div>
 
-      <div className={styles.circleWrapper}>
-        <div ref={circleRef} className={styles.circle}>
-          <Circle periods={data} activeIndex={active} onSelect={setActive} />
+      <Circle ref={circleRef} periods={data} activeIndex={active} onSelect={setActive} />
+
+      <div className={styles.periodNav}>
+        <div className={styles.counter}>
+          {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </div>
+
+        <div className={styles.buttons}>
+          <button onClick={prevPeriod} className={styles.btn} disabled={active === 0}>
+            <ChevronLeft />
+          </button>
+
+          <button onClick={nextPeriod} className={styles.btn} disabled={active === total - 1}>
+            <ChevronRight />
+          </button>
         </div>
       </div>
 
-      <div className={styles.slider}>
-        <Slider events={period.events} />
-      </div>
+      <Slider ref={sliderRef} events={period.events} />
     </section>
   );
 };

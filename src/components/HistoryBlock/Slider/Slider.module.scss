@@ -1,123 +1,19 @@
-/* ===== Навигация ===== */
-
-// .nav {
-//     position: absolute;
-//     bottom: 220px;
-//     left: 80px;
-// }
-
-// .counter {
-//     font-size: 14px;
-//     color: var(--primary-color);
-//     margin-bottom: 12px;
-// }
-
-// .buttons {
-//     display: flex;
-//     gap: 20px;
-// }
-
-// .btn {
-//     width: 50px;
-//     height: 50px;
-//     border-radius: 50%;
-//     border: 1px solid rgba(66, 86, 122, 0.5);
-//     background: transparent;
-//     cursor: pointer;
-//     color: var(--primary-color);
-//     display: flex;
-//     align-items: center;
-//     justify-content: center;
-
-//     &:disabled {
-//         opacity: 0.3;
-//         cursor: not-allowed;
-//     }
-// }
-
-// .navBlock {
-//     position: absolute;
-//     bottom: 220px;
-//     left: 80px;
-// }
-
-// .counter {
-//     font-size: 14px;
-//     color: var(--primary-color);
-//     margin-bottom: 12px;
-// }
-
-// .buttons {
-//     display: flex;
-//     gap: 20px;
-// }
-
-// .btn {
-//     width: 50px;
-//     height: 50px;
-//     border-radius: 50%;
-//     border: 1px solid rgba(66, 86, 122, 0.5);
-//     background: transparent;
-//     cursor: pointer;
-//     color: var(--primary-color);
-
-//     display: flex;
-//     align-items: center;
-//     justify-content: center;
-// }
-
-// .btn:disabled {
-//     opacity: 0.3;
-//     cursor: not-allowed;
-// }
+.slider {
+    position: absolute;
+    bottom: 60px;
+    left: 80px;
+    right: 80px;
+}
 
 .sliderWrapper {
     position: relative;
-    // width: 100%;
+    z-index: 0;
 }
-
-/* ===== Навигация периодов ===== */
-
-.navBlock {
-    position: absolute;
-    bottom: 220px;
-    left: 80px;
-}
-
-.counter {
-    font-size: 14px;
-    color: var(--primary-color);
-    margin-bottom: 12px;
-}
-
-.buttons {
-    display: flex;
-    gap: 20px;
-}
-
-.btn {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    border: 1px solid rgba(66, 86, 122, 0.5);
-    background: transparent;
-    cursor: pointer;
-    color: var(--primary-color);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    &:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-    }
-}
-
-/* ===== Карточки ===== */
 
 .slide {
+    width: 300px;
     min-width: 320px;
+    z-index: 0;
 }
 
 .slideYear {
@@ -131,4 +27,48 @@
     color: var(--primary-color);
     font-size: 16px;
     line-height: 1.5;
+}
+
+.sliderNav {
+    position: absolute;
+    top: 50%;
+    left: -60px;
+    right: -60px;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 25;
+}
+
+.sliderBtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(66, 86, 122, 0.5);
+    background: #fff;
+    color: var(--primary-color);
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: all;
+
+    z-index: 25;
+}
+
+.prev {
+    left: 0px;
+}
+
+.next {
+    right: 250px;
+}
+
+.hidden {
+    visibility: hidden;
+    pointer-events: none;
 }

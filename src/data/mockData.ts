@@ -18,7 +18,7 @@ export const data: ITimePeriod[] = [
     startYear: 1987,
     endYear: 1991,
     events: [
-      { year: 1987, description: 'Хищник' },
+      { year: 1987, description: 'Хищник ' },
       { year: 1988, description: 'Крепкий орешек' },
       { year: 1990, description: 'Один дома' },
       { year: 1991, description: 'Терминатор 2' },

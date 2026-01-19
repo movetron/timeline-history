@@ -4,6 +4,15 @@
     box-sizing: border-box;
 }
 
+@import url("https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Bebas+Neue&display=swap");
+
+:root {
+    --primary-color: #42567a;
+    --accent-blue: #3877ee;
+    --accent-pink: #ef5da8;
+    --bg-color: #f4f5f9;
+}
+
 input,
 button,
 textarea,
