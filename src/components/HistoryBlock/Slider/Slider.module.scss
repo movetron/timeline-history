@@ -1,0 +1,134 @@
+/* ===== Навигация ===== */
+
+// .nav {
+//     position: absolute;
+//     bottom: 220px;
+//     left: 80px;
+// }
+
+// .counter {
+//     font-size: 14px;
+//     color: var(--primary-color);
+//     margin-bottom: 12px;
+// }
+
+// .buttons {
+//     display: flex;
+//     gap: 20px;
+// }
+
+// .btn {
+//     width: 50px;
+//     height: 50px;
+//     border-radius: 50%;
+//     border: 1px solid rgba(66, 86, 122, 0.5);
+//     background: transparent;
+//     cursor: pointer;
+//     color: var(--primary-color);
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+
+//     &:disabled {
+//         opacity: 0.3;
+//         cursor: not-allowed;
+//     }
+// }
+
+// .navBlock {
+//     position: absolute;
+//     bottom: 220px;
+//     left: 80px;
+// }
+
+// .counter {
+//     font-size: 14px;
+//     color: var(--primary-color);
+//     margin-bottom: 12px;
+// }
+
+// .buttons {
+//     display: flex;
+//     gap: 20px;
+// }
+
+// .btn {
+//     width: 50px;
+//     height: 50px;
+//     border-radius: 50%;
+//     border: 1px solid rgba(66, 86, 122, 0.5);
+//     background: transparent;
+//     cursor: pointer;
+//     color: var(--primary-color);
+
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+// }
+
+// .btn:disabled {
+//     opacity: 0.3;
+//     cursor: not-allowed;
+// }
+
+.sliderWrapper {
+    position: relative;
+    // width: 100%;
+}
+
+/* ===== Навигация периодов ===== */
+
+.navBlock {
+    position: absolute;
+    bottom: 220px;
+    left: 80px;
+}
+
+.counter {
+    font-size: 14px;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(66, 86, 122, 0.5);
+    background: transparent;
+    cursor: pointer;
+    color: var(--primary-color);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+}
+
+/* ===== Карточки ===== */
+
+.slide {
+    min-width: 320px;
+}
+
+.slideYear {
+    font-family: "Bebas Neue", sans-serif;
+    color: var(--accent-blue);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.slideText {
+    color: var(--primary-color);
+    font-size: 16px;
+    line-height: 1.5;
+}

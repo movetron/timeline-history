@@ -1,0 +1,263 @@
+// @import url("https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Bebas+Neue&display=swap");
+
+// :root {
+//     --primary-color: #42567a;
+//     --accent-blue: #3877ee;
+//     --accent-pink: #ef5da8;
+//     --bg-color: #f4f5f9;
+// }
+
+// .history {
+//     font-family: "PT Sans", sans-serif;
+//     background: var(--bg-color);
+//     min-height: 100vh;
+//     position: relative;
+//     overflow: hidden;
+// }
+
+// /* ===== Заголовок ===== */
+
+// .title {
+//     position: absolute;
+//     top: 80px;
+//     left: 80px;
+//     border-left: 5px solid;
+//     border-image: linear-gradient(to bottom, var(--accent-blue), var(--accent-pink)) 1 100%;
+//     padding-left: 20px;
+
+//     h1 {
+//         font-size: 56px;
+//         color: var(--primary-color);
+//         margin: 0;
+//         font-weight: 700;
+//         line-height: 1.1;
+//     }
+// }
+
+// /* ===== Годы ===== */
+
+// .years {
+//     position: absolute;
+//     top: 45%;
+//     left: 50%;
+//     transform: translate(-50%, -50%);
+//     font-size: 200px;
+//     font-weight: 700;
+//     display: flex;
+//     gap: 60px;
+//     z-index: 1;
+//     pointer-events: none;
+
+//     .start {
+//         color: #5d5fef;
+//     }
+
+//     .end {
+//         color: var(--accent-pink);
+//     }
+// }
+
+// /* ===== Круг ===== */
+
+// .circleWrapper {
+//     position: absolute;
+//     inset: 0;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+// }
+
+// .circle {
+//     width: 530px;
+//     height: 530px;
+//     border: 1px solid rgba(66, 86, 122, 0.2);
+//     border-radius: 50%;
+//     position: relative;
+// }
+
+// /* ===== Точки ===== */
+
+// .dot {
+//     position: absolute;
+//     top: 50%;
+//     left: 50%;
+//     width: 6px;
+//     height: 6px;
+//     background: var(--primary-color);
+//     border-radius: 50%;
+//     cursor: pointer;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     transition: all 0.3s;
+
+//     span {
+//         opacity: 0;
+//         font-size: 20px;
+//         color: var(--primary-color);
+//     }
+// }
+
+// .dotLabel {
+//     position: absolute;
+//     left: 70px;
+//     font-weight: 700;
+//     font-size: 20px;
+//     color: var(--primary-color);
+//     white-space: nowrap;
+//     opacity: 0;
+//     transition: opacity 0.4s;
+// }
+
+// .dot:hover,
+// .active {
+//     width: 56px;
+//     height: 56px;
+//     background: var(--bg-color);
+//     border: 1px solid rgba(66, 86, 122, 0.5);
+
+//     span {
+//         opacity: 1;
+//     }
+// }
+
+// .active .dotLabel {
+//     opacity: 1;
+// }
+
+// /* ===== Навигация ===== */
+
+// /* ===== Слайдер ===== */
+
+// .slider {
+//     position: absolute;
+//     bottom: 60px;
+//     left: 80px;
+//     right: 80px;
+// }
+
+// .slide {
+//     min-width: 320px;
+// }
+
+// .cardYear {
+//     font-family: "Bebas Neue", sans-serif;
+//     color: var(--accent-blue);
+//     font-size: 25px;
+//     margin-bottom: 15px;
+// }
+
+// .cardText {
+//     color: var(--primary-color);
+//     font-size: 16px;
+//     line-height: 1.5;
+// }
+
+// /* ===== Адаптив ===== */
+
+// @media (max-width: 768px) {
+//     .circleWrapper {
+//         display: none;
+//     }
+
+//     .years {
+//         position: static;
+//         font-size: 60px;
+//         transform: none;
+//         margin: 150px 0 40px;
+//     }
+
+//     .title {
+//         left: 20px;
+//         top: 40px;
+
+//         h1 {
+//             font-size: 24px;
+//         }
+//     }
+
+//     .nav,
+//     .slider {
+//         position: static;
+//         padding: 0 20px;
+//     }
+// }
+
+@import url("https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Bebas+Neue&display=swap");
+
+:root {
+    --primary-color: #42567a;
+    --accent-blue: #3877ee;
+    --accent-pink: #ef5da8;
+    --bg-color: #f4f5f9;
+}
+
+.history {
+    font-family: "PT Sans", sans-serif;
+    background: var(--bg-color);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.circleWrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle {
+    width: 530px;
+    height: 530px;
+    border: 1px solid rgba(66, 86, 122, 0.2);
+    border-radius: 50%;
+    position: relative;
+}
+
+.slider {
+    position: absolute;
+    bottom: 60px;
+    left: 80px;
+    right: 80px;
+}
+/* ===== Заголовок ===== */
+
+.title {
+    position: absolute;
+    top: 80px;
+    left: 80px;
+    border-left: 5px solid;
+    border-image: linear-gradient(to bottom, var(--accent-blue), var(--accent-pink)) 1 100%;
+    padding-left: 20px;
+
+    h1 {
+        font-size: 56px;
+        color: var(--primary-color);
+        margin: 0;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+}
+
+.years {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 60px;
+    font-size: 200px;
+    font-weight: 700;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.start {
+    color: #5d5fef;
+}
+
+.end {
+    color: var(--accent-pink);
+}
