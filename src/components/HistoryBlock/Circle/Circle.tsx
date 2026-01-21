@@ -1,6 +1,6 @@
 import styles from './Circle.module.scss';
 import { ITimePeriod } from '../../../types/index';
-import { forwardRef, useEffect, useRef } from 'react';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 interface Props {
@@ -12,36 +12,53 @@ interface Props {
 export const Circle: React.FC<Props> = ({ periods, activeIndex, onSelect }) => {
   const circleRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const [showLabel, setShowLabel] = useState(true);
 
   const radius = 265;
   const angleStep = 360 / periods.length;
 
   useEffect(() => {
     if (!circleRef.current) return;
-    const targetRotation = (45 - activeIndex * angleStep) % 360;
 
-    // 1. Вращаем само колесо
-    gsap.to(circleRef.current, {
-      rotation: targetRotation,
-      duration: 1,
-      ease: 'power2.inOut', // Более плавная анимация
+    setShowLabel(false);
+
+    // const targetRotation = 45 - activeIndex * angleStep; //% 360
+    const targetRotation = -(activeIndex * 60);
+    const tl = gsap.timeline({
+      onComplete: () => setShowLabel(true),
     });
 
-    // 2. Вращаем точки в обратную сторону (Counter-rotation), чтобы цифры не переворачивались
-    gsap.to(itemsRef.current, {
-      rotation: -targetRotation,
-      duration: 1,
-      ease: 'power2.inOut',
-    });
-  }, [activeIndex, angleStep]);
+    tl.to(
+      circleRef.current,
+      {
+        rotation: targetRotation,
+        duration: 1,
+        ease: 'power2.inOut',
+      },
+      0,
+    );
+    const validItems = itemsRef.current.filter((el) => el !== null);
+    tl.to(
+      validItems,
+      {
+        rotation: -targetRotation,
+        duration: 1,
+        ease: 'power2.inOut',
+      },
+      0,
+    );
+  }, [activeIndex]);
 
   return (
     <div className={styles.circleWrapper}>
       <div ref={circleRef} className={styles.circle}>
         {periods.map((p, i) => {
-          const angle = (angleStep * i * Math.PI) / 180;
-          const x = radius * Math.cos(angle - Math.PI / 2);
-          const y = radius * Math.sin(angle - Math.PI / 2);
+          const startAngle = -60;
+          const currentAngle = startAngle + i * 60;
+
+          const angle = (currentAngle * Math.PI) / 180;
+          const x = radius * Math.cos(angle);
+          const y = radius * Math.sin(angle);
 
           return (
             <div
@@ -49,18 +66,33 @@ export const Circle: React.FC<Props> = ({ periods, activeIndex, onSelect }) => {
               ref={(el) => {
                 itemsRef.current[i] = el;
               }}
-              className={`${styles.dot} ${i === activeIndex ? styles.active : ''}`}
+              className={`${styles.dotWrapper} ${i === activeIndex ? styles.active : ''}`}
               style={{
-                top: '50%',
-                left: '50%',
-                transform: `translate(${x}px, ${y}px)`,
-                marginTop: -3,
-                marginLeft: -3,
+                left: `calc(50% + ${x}px)`,
+                top: `calc(50% + ${y}px)`,
+                // transform: `translate(-50%, -50%) rotate(calc(-1 * var(--total-rotation)))`,
               }}
               onClick={() => onSelect(i)}
             >
-              <span className={styles.index}>{i + 1}</span>
-              <span className={styles.label}>{p.title}</span>
+              <div
+                ref={(el) => {
+                  itemsRef.current[i] = el;
+                }}
+                className={styles.dotRotateWrapper}
+              >
+                <div className={styles.dot}>
+                  <span className={styles.index}>{i + 1}</span>
+                </div>
+
+                <span
+                  className={`
+                  ${styles.label} 
+                  ${i === activeIndex && showLabel ? styles.visible : ''}
+                `}
+                >
+                  {p.title}
+                </span>
+              </div>
             </div>
           );
         })}

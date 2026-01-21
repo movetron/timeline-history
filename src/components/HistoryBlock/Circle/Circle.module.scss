@@ -8,7 +8,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 10;
+    z-index: 50;
 }
 
 .circle {
@@ -20,89 +20,80 @@
     margin: 215px 0px 0px 0px;
 }
 
-.dot {
+.dotWrapper {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 6px;
-    height: 6px;
-    background: var(--primary-color);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 0.3s;
-    z-index: 50;
-
-    span {
-        opacity: 0;
-        font-size: 20px;
-        color: var(--primary-color);
-    }
+    width: 56px;
+    height: 56px;
+    transform: translate(-50%, -50%); // Фиксируем центр контейнера на линии
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 50;
+    cursor: pointer;
+}
 
-    &:hover,
-    &.active {
-        width: 56px;
-        height: 56px;
-        background-color: #f4f5f9;
-        border: 1px solid rgba(48, 62, 88, 0.5);
-    }
+.dotRotateWrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Этот блок крутится в обратную сторону через GSAP */
+}
 
-    /* Текст внутри точки */
+.dot {
+    width: 6px;
+    height: 6px;
+    background: #42567a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        width 0.3s,
+        height 0.3s,
+        background-color 0.3s,
+        border 0.3s;
+    overflow: hidden;
+
     .index {
-        display: none; // Скрываем цифры у неактивных точек (как на видео)
-        font-size: 20px;
-        color: #42567a;
-    }
-
-    &.active .index {
-        display: block;
-    }
-
-    /* Название категории рядом с точкой */
-    .label {
-        position: absolute;
-        left: 70px; /* Сдвигаем вправо от точки */
-        font-weight: 700;
-        font-size: 20px;
-        color: #42567a;
-        white-space: nowrap;
         opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.5s;
-    }
-
-    &.active .label {
-        opacity: 1;
-        visibility: visible;
+        font-size: 20px;
+        color: #42567a;
+        transition: opacity 0.2s;
     }
 }
 
+// Эффект наведения и активного состояния
+.dotWrapper:hover,
+.dotWrapper.active {
+    .dot {
+        width: 56px;
+        height: 56px;
+        background-color: #f4f5f9;
+        border: 1px solid rgba(66, 86, 122, 0.5);
+        .index {
+            opacity: 1;
+        }
+    }
+}
 .label {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    left: 32px;
+    // top: 50%;
+    // transform: translateY(-50%);
+    // left: 32px;
+    left: 70px;
     font-size: 20px;
     font-weight: 700;
     color: var(--primary-color);
     white-space: nowrap;
+    visibility: hidden;
     opacity: 0;
-    transition: opacity 0.4s;
-}
+    transition: opacity 0.4s ease-out;
 
-.active {
-    width: 56px;
-    height: 56px;
-    background: var(--bg-color);
-    border: 1px solid rgba(66, 86, 122, 0.5);
-
-    span {
+    &.visible {
         opacity: 1;
-    }
-
-    .label {
-        opacity: 1;
+        visibility: visible;
     }
 }
