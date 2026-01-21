@@ -6,10 +6,26 @@ export const data: ITimePeriod[] = [
     startYear: 1980,
     endYear: 1986,
     events: [
-      { year: 1980, description: 'Выпуск Sinclair ZX80' },
-      { year: 1982, description: 'Commodore 64 захватывает рынок' },
-      { year: 1984, description: 'Первый Apple Macintosh' },
-      { year: 1985, description: 'Windows 1.0' },
+      {
+        year: 1980,
+        description:
+          '13 сентября — частное солнечное затмение, видимое в Южной Африке и части Антарктиды',
+      },
+      {
+        year: 1982,
+        description:
+          'Телескоп «Хаббл» обнаружил самую удалённую из всех обнаруженных галактик, получившую обозначение GN-z11',
+      },
+      {
+        year: 1984,
+        description:
+          'Компания Tesla официально представила первый в мире электрический грузовик Tesla Semi',
+      },
+      {
+        year: 1985,
+        description:
+          'Компания Tesla официально представила первый в мире электрический грузовик Tesla Semi',
+      },
     ],
   },
   {

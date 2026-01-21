@@ -25,9 +25,6 @@ export const Slider = forwardRef<SliderRef, { events: IHistoryEvent[] }>(({ even
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
 
-  const [isBeginning, setIsBeginning] = useState(true);
-  const [isEnd, setIsEnd] = useState(false);
-
   useEffect(() => {
     if (!swiperRef.current) return;
 
@@ -66,7 +63,6 @@ export const Slider = forwardRef<SliderRef, { events: IHistoryEvent[] }>(({ even
         <Swiper
           modules={[Navigation]}
           slidesPerView={3}
-          spaceBetween={40}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           onSlideChange={(swiper) => {
             setActiveIndex(swiper.activeIndex);

@@ -37,11 +37,11 @@ export const HistoryBlock = () => {
   };
 
   useEffect(() => {
-    gsap.to(circleRef.current, {
-      rotate: -active * (360 / data.length),
-      duration: 1,
-      ease: 'power3.out',
-    });
+    // gsap.to(circleRef.current, {
+    //   rotate: -active * (360 / data.length),
+    //   duration: 1,
+    //   ease: 'power3.out',
+    // });
 
     gsap.fromTo(
       startRef.current,
@@ -66,30 +66,33 @@ export const HistoryBlock = () => {
         </h1>
       </div>
 
-      <div className={styles.years}>
-        <span ref={startRef} className={styles.start} />
-        <span ref={endRef} className={styles.end} />
+      <div className={styles.circleContainer}>
+        <div className={styles.years}>
+          <span ref={startRef} className={styles.start} />
+          <span ref={endRef} className={styles.end} />
+        </div>
+        <Circle periods={data} activeIndex={active} onSelect={setActive} />
       </div>
 
-      <Circle ref={circleRef} periods={data} activeIndex={active} onSelect={setActive} />
+      <div className={styles.sliderContainer}>
+        <div className={styles.periodNav}>
+          <div className={styles.counter}>
+            {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </div>
 
-      <div className={styles.periodNav}>
-        <div className={styles.counter}>
-          {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          <div className={styles.buttons}>
+            <button onClick={prevPeriod} className={styles.btn} disabled={active === 0}>
+              <ChevronLeft />
+            </button>
+
+            <button onClick={nextPeriod} className={styles.btn} disabled={active === total - 1}>
+              <ChevronRight />
+            </button>
+          </div>
         </div>
 
-        <div className={styles.buttons}>
-          <button onClick={prevPeriod} className={styles.btn} disabled={active === 0}>
-            <ChevronLeft />
-          </button>
-
-          <button onClick={nextPeriod} className={styles.btn} disabled={active === total - 1}>
-            <ChevronRight />
-          </button>
-        </div>
+        <Slider ref={sliderRef} events={period.events} />
       </div>
-
-      <Slider ref={sliderRef} events={period.events} />
     </section>
   );
 };

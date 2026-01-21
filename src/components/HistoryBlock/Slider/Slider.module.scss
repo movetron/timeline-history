@@ -1,8 +1,12 @@
 .slider {
-    position: absolute;
-    bottom: 60px;
-    left: 80px;
-    right: 80px;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+
+    width: 100%;
+    padding: 0 80px;
+    box-sizing: border-box;
 }
 
 .sliderWrapper {
@@ -11,9 +15,9 @@
 }
 
 .slide {
-    width: 300px;
-    min-width: 320px;
-    z-index: 0;
+    &:not(:last-child) {
+        padding: 0px 80px 0px 0px;
+    }
 }
 
 .slideYear {
@@ -26,24 +30,27 @@
 .slideText {
     color: var(--primary-color);
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 30px;
+    word-wrap: break-word;
 }
 
 .sliderNav {
     position: absolute;
     top: 50%;
-    left: -60px;
-    right: -60px;
+    left: -70px;
+    right: -50px;
     display: flex;
     justify-content: space-between;
     transform: translateY(-50%);
     z-index: 25;
+    pointer-events: none;
 }
 
 .sliderBtn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+    pointer-events: auto;
+    // position: absolute;
+    // top: 50%;
+    // transform: translateY(-50%);
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -55,17 +62,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    pointer-events: all;
 
     z-index: 25;
 }
 
 .prev {
-    left: 0px;
+    left: -70px;
 }
 
 .next {
-    right: 250px;
+    bottom: 0;
+    right: -70px;
 }
 
 .hidden {

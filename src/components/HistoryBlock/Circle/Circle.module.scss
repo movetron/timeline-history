@@ -1,18 +1,23 @@
 .circleWrapper {
-    position: absolute;
+    position: relative;
     inset: 0;
+    margin: 0 auto;
+    width: 530px;
+    height: 530px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+    z-index: 10;
 }
 
 .circle {
-    width: 530px;
-    height: 530px;
+    width: 100%;
+    height: 100%;
     border: 1px solid rgba(66, 86, 122, 0.2);
     border-radius: 50%;
-    transform-origin: center;
     position: relative;
+    margin: 215px 0px 0px 0px;
 }
 
 .dot {
@@ -25,17 +30,60 @@
     border-radius: 50%;
     cursor: pointer;
     transition: all 0.3s;
+    z-index: 50;
 
     span {
         opacity: 0;
         font-size: 20px;
         color: var(--primary-color);
     }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover,
+    &.active {
+        width: 56px;
+        height: 56px;
+        background-color: #f4f5f9;
+        border: 1px solid rgba(48, 62, 88, 0.5);
+    }
+
+    /* Текст внутри точки */
+    .index {
+        display: none; // Скрываем цифры у неактивных точек (как на видео)
+        font-size: 20px;
+        color: #42567a;
+    }
+
+    &.active .index {
+        display: block;
+    }
+
+    /* Название категории рядом с точкой */
+    .label {
+        position: absolute;
+        left: 70px; /* Сдвигаем вправо от точки */
+        font-weight: 700;
+        font-size: 20px;
+        color: #42567a;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s;
+    }
+
+    &.active .label {
+        opacity: 1;
+        visibility: visible;
+    }
 }
 
 .label {
     position: absolute;
-    left: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 32px;
     font-size: 20px;
     font-weight: 700;
     color: var(--primary-color);

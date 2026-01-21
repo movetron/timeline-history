@@ -1,4 +1,5 @@
 import { HistoryBlock } from './components/HistoryBlock/HistoryBlock';
+import './global.scss';
 
 const App = () => {
   return (
