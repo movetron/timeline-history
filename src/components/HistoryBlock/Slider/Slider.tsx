@@ -5,7 +5,7 @@ import styles from './Slider.module.scss';
 import { IHistoryEvent } from '../../../types';
 import gsap from 'gsap';
 import { Navigation } from 'swiper/modules';
-import { ChevronLeft, ChevronRight } from '../Icons';
+import ArrowSlideIcon from '../../../assets/icons/arrow-slide.svg';
 
 export interface SliderRef {
   reset: () => void;
@@ -49,14 +49,14 @@ export const Slider = forwardRef<SliderRef, { events: IHistoryEvent[] }>(({ even
             ref={prevRef}
             className={`${styles.sliderBtn} ${styles.prev}  ${activeIndex === 0 ? styles.hidden : ''}`}
           >
-            <ChevronLeft />
+            <ArrowSlideIcon className={styles.icon} />
           </button>
 
           <button
             ref={nextRef}
             className={`${styles.sliderBtn} ${styles.next}  ${activeIndex === total - 3 ? styles.hidden : ''}`}
           >
-            <ChevronRight />
+            <ArrowSlideIcon className={styles.icon} />
           </button>
         </div>
 

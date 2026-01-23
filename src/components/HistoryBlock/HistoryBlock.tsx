@@ -4,8 +4,7 @@ import { data } from '../../data/mockData';
 import { Circle } from './Circle/Circle';
 import { Slider, SliderRef } from './Slider/Slider';
 import styles from './HistoryBlock.module.scss';
-import { ChevronLeft, ChevronRight } from './Icons';
-import { IHistoryEvent } from '../../types';
+import ArrowIcon from '../../assets/icons/arrows-slider-left.svg';
 
 export const HistoryBlock = () => {
   const [active, setActive] = useState(0);
@@ -37,12 +36,6 @@ export const HistoryBlock = () => {
   };
 
   useEffect(() => {
-    // gsap.to(circleRef.current, {
-    //   rotate: -active * (360 / data.length),
-    //   duration: 1,
-    //   ease: 'power3.out',
-    // });
-
     gsap.fromTo(
       startRef.current,
       { innerText: period.startYear - 5 },
@@ -58,40 +51,46 @@ export const HistoryBlock = () => {
 
   return (
     <section className={styles.history}>
-      <div className={styles.title}>
-        <h1>
-          Исторические
-          <br />
-          даты
-        </h1>
+      <div className={styles.bgLines}>
+        <div className={styles.verticalLine} />
+        <div className={styles.horizontalLine} />
       </div>
-
-      <div className={styles.circleContainer}>
-        <div className={styles.years}>
-          <span ref={startRef} className={styles.start} />
-          <span ref={endRef} className={styles.end} />
-        </div>
-        <Circle periods={data} activeIndex={active} onSelect={setActive} />
-      </div>
-
-      <div className={styles.sliderContainer}>
-        <div className={styles.periodNav}>
-          <div className={styles.counter}>
-            {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </div>
-
-          <div className={styles.buttons}>
-            <button onClick={prevPeriod} className={styles.btn} disabled={active === 0}>
-              <ChevronLeft />
-            </button>
-
-            <button onClick={nextPeriod} className={styles.btn} disabled={active === total - 1}>
-              <ChevronRight />
-            </button>
-          </div>
+      <div className={styles.contentWrapper}>
+        <div className={styles.title}>
+          <h1>
+            Исторические
+            <br />
+            даты
+          </h1>
         </div>
 
-        <Slider ref={sliderRef} events={period.events} />
+        <div className={styles.circleContainer}>
+          <div className={styles.years}>
+            <span ref={startRef} className={styles.start} />
+            <span ref={endRef} className={styles.end} />
+          </div>
+          <Circle periods={data} activeIndex={active} onSelect={setActive} />
+        </div>
+
+        <div className={styles.sliderContainer}>
+          <div className={styles.periodNav}>
+            <div className={styles.counter}>
+              {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </div>
+
+            <div className={styles.buttons}>
+              <button onClick={prevPeriod} className={styles.btn} disabled={active === 0}>
+                <ArrowIcon className={styles.icon} />
+              </button>
+
+              <button onClick={nextPeriod} className={styles.btn} disabled={active === total - 1}>
+                <ArrowIcon className={`${styles.icon} ${styles.iconRight}`} />
+              </button>
+            </div>
+          </div>
+
+          <Slider ref={sliderRef} events={period.events} />
+        </div>
       </div>
     </section>
   );

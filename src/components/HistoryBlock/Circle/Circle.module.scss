@@ -1,13 +1,9 @@
 .circleWrapper {
     position: relative;
-    inset: 0;
-    margin: 0 auto;
-    width: 530px;
+
+    width: 536px;
     height: 530px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
     z-index: 50;
 }
 
@@ -17,14 +13,14 @@
     border: 1px solid rgba(66, 86, 122, 0.2);
     border-radius: 50%;
     position: relative;
-    margin: 215px 0px 0px 0px;
+    box-sizing: border-box;
 }
 
 .dotWrapper {
     position: absolute;
     width: 56px;
     height: 56px;
-    transform: translate(-50%, -50%); // Фиксируем центр контейнера на линии
+    transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -39,7 +35,6 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    /* Этот блок крутится в обратную сторону через GSAP */
 }
 
 .dot {
@@ -65,7 +60,6 @@
     }
 }
 
-// Эффект наведения и активного состояния
 .dotWrapper:hover,
 .dotWrapper.active {
     .dot {

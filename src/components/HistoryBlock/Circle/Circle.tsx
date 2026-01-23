@@ -63,9 +63,6 @@ export const Circle: React.FC<Props> = ({ periods, activeIndex, onSelect }) => {
           return (
             <div
               key={p.id}
-              ref={(el) => {
-                itemsRef.current[i] = el;
-              }}
               className={`${styles.dotWrapper} ${i === activeIndex ? styles.active : ''}`}
               style={{
                 left: `calc(50% + ${x}px)`,

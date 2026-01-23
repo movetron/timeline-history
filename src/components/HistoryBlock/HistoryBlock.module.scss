@@ -1,23 +1,63 @@
 .history {
     font-family: "PT Sans", sans-serif;
-    min-height: 100vh;
     position: relative;
-    overflow: hidden;
-    width: 1300px;
+    width: 100%;
     margin: 0 auto;
-    padding-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--bg-color);
+}
+
+.bgLines {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1440px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 1px solid #42567a;
+    border-right: 1px solid #42567a;
+    pointer-events: none;
+    opacity: 0.1;
+    z-index: 0;
+
+    .verticalLine {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: #42567a;
+    }
+
+    .horizontalLine {
+        position: absolute;
+        top: 440px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #42567a;
+    }
+}
+
+.contentWrapper {
+    width: 1320px;
+    height: 100vh;
+    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    margin: 0 auto;
+    z-index: 1;
 }
 
 .title {
     position: absolute;
-    top: 170px;
-    left: 0px;
+    top: 150px;
+    left: -62px;
     border-left: 5px solid;
     border-image: linear-gradient(to bottom, var(--accent-blue), var(--accent-pink)) 1 100%;
-    padding-left: 20px;
+    padding-left: 78px;
 
     z-index: 10;
     h1 {
@@ -31,7 +71,7 @@
 
 .years {
     position: absolute;
-    top: 65%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     display: flex;
@@ -51,21 +91,27 @@
 }
 
 .circleContainer {
-    // height: 700px;
+    position: relative;
+    flex: 1;
+    top: 440px;
+    left: 50%;
+    transform: translate(-50%, -50%);
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-grow: 1;
-    position: relative;
-    margin: 0px 0px 96px 0px;
+    z-index: 50;
+}
+
+.sliderContainer {
+    margin-bottom: 20px;
+    width: 100%;
 }
 
 .periodNav {
     position: relative;
-    top: 0%;
-    bottom: 52px;
-    left: 80px;
-    z-index: 20;
+    margin-bottom: 56px;
+    padding-left: 80px;
+    z-index: 65;
 }
 
 .counter {
@@ -95,11 +141,13 @@
         opacity: 0.3;
         cursor: not-allowed;
     }
-}
+    .icon {
+        width: 10px;
+        height: 15px;
+        display: block;
+    }
 
-.sliderContainer {
-    // margin-top: 96px;
-    // width: 100%;
-    position: relative;
-    // z-index: 20;
+    .iconRight {
+        transform: rotate(180deg);
+    }
 }
