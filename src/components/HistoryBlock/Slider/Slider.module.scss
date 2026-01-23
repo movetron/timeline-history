@@ -30,15 +30,15 @@
     font-size: 16px;
     line-height: 30px;
     word-wrap: break-word;
-    max-height: 100px;
+    max-height: 120px;
     overflow-y: auto;
 }
 
 .sliderNav {
     position: absolute;
-    top: 50%;
-    left: -70px;
-    right: -50px;
+    top: 35%;
+    left: -80px;
+    right: -80px;
     display: flex;
     justify-content: space-between;
     transform: translateY(-50%);
