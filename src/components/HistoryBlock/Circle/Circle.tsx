@@ -22,7 +22,6 @@ export const Circle: React.FC<Props> = ({ periods, activeIndex, onSelect }) => {
 
     setShowLabel(false);
 
-    // const targetRotation = 45 - activeIndex * angleStep; //% 360
     const targetRotation = -(activeIndex * 60);
     const tl = gsap.timeline({
       onComplete: () => setShowLabel(true),
@@ -67,7 +66,6 @@ export const Circle: React.FC<Props> = ({ periods, activeIndex, onSelect }) => {
               style={{
                 left: `calc(50% + ${x}px)`,
                 top: `calc(50% + ${y}px)`,
-                // transform: `translate(-50%, -50%) rotate(calc(-1 * var(--total-rotation)))`,
               }}
               onClick={() => onSelect(i)}
             >

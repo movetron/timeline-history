@@ -10,9 +10,6 @@ export const HistoryBlock = () => {
   const [active, setActive] = useState(0);
   const startRef = useRef<HTMLSpanElement>(null);
   const endRef = useRef<HTMLSpanElement>(null);
-  const circleRef = useRef<HTMLDivElement>(null);
-
-  //   const total = events.length;
 
   const period = data[active];
 
@@ -63,13 +60,16 @@ export const HistoryBlock = () => {
             даты
           </h1>
         </div>
-
+        <div className={styles.years}>
+          <span ref={startRef} className={styles.start} />
+          <span ref={endRef} className={styles.end} />
+        </div>
         <div className={styles.circleContainer}>
-          <div className={styles.years}>
-            <span ref={startRef} className={styles.start} />
-            <span ref={endRef} className={styles.end} />
-          </div>
           <Circle periods={data} activeIndex={active} onSelect={setActive} />
+        </div>
+
+        <div className={styles.mobileTitle}>
+          <h2>{period.title}</h2>
         </div>
 
         <div className={styles.sliderContainer}>
@@ -88,8 +88,9 @@ export const HistoryBlock = () => {
               </button>
             </div>
           </div>
-
-          <Slider ref={sliderRef} events={period.events} />
+          <div className={styles.sliderViewport}>
+            <Slider ref={sliderRef} events={period.events} />
+          </div>
         </div>
       </div>
     </section>

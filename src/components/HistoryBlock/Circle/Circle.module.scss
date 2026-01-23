@@ -1,9 +1,7 @@
 .circleWrapper {
     position: relative;
-
     width: 536px;
     height: 530px;
-
     z-index: 50;
 }
 
@@ -74,9 +72,6 @@
 }
 .label {
     position: absolute;
-    // top: 50%;
-    // transform: translateY(-50%);
-    // left: 32px;
     left: 70px;
     font-size: 20px;
     font-weight: 700;

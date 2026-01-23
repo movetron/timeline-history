@@ -1,10 +1,11 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
+import 'swiper/css/pagination';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import styles from './Slider.module.scss';
 import { IHistoryEvent } from '../../../types';
 import gsap from 'gsap';
-import { Navigation } from 'swiper/modules';
+import { Navigation, Pagination } from 'swiper/modules';
 import ArrowSlideIcon from '../../../assets/icons/arrow-slide.svg';
 
 export interface SliderRef {
@@ -61,7 +62,8 @@ export const Slider = forwardRef<SliderRef, { events: IHistoryEvent[] }>(({ even
         </div>
 
         <Swiper
-          modules={[Navigation]}
+          modules={[Navigation, Pagination]}
+          spaceBetween={80}
           slidesPerView={3}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           onSlideChange={(swiper) => {
@@ -77,6 +79,23 @@ export const Slider = forwardRef<SliderRef, { events: IHistoryEvent[] }>(({ even
             prevEl: prevRef.current,
             nextEl: nextRef.current,
           }}
+          pagination={{
+            clickable: true,
+          }}
+          breakpoints={{
+            220: {
+              slidesPerView: 1,
+              spaceBetween: 120,
+            },
+            320: {
+              slidesPerView: 1.5,
+              spaceBetween: 35,
+            },
+            768: {
+              slidesPerView: 3,
+              spaceBetween: 80,
+            },
+          }}
         >
           {events.map((e, i) => (
             <SwiperSlide key={i} className={styles.slide}>
@@ -85,6 +104,7 @@ export const Slider = forwardRef<SliderRef, { events: IHistoryEvent[] }>(({ even
             </SwiperSlide>
           ))}
         </Swiper>
+        {/* <div className={styles.pagination} /> */}
       </div>
     </div>
   );
